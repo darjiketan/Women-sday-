@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Women's Day Komal ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(#ff5ca8,#ff99cc);
+overflow:hidden;
+text-align:center;
+color:#6b002d;
+}
+
+.center{
+position:fixed;
+inset:0;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+.hidden{
+display:none;
+}
+
+button{
+margin-top:25px;
+padding:14px 35px;
+border:none;
+border-radius:40px;
+background:#ff2e78;
+color:white;
+font-size:18px;
+cursor:pointer;
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+.title{
+font-size:48px;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{ text-shadow:0 0 10px white; }
+to{ text-shadow:0 0 25px white; }
+}
+
+.name{
+font-size:42px;
+color:white;
+text-shadow:0 0 20px white;
+}
+
+.photo{
+width:260px;
+border-radius:20px;
+box-shadow:0 15px 40px rgba(0,0,0,0.4);
+margin-top:20px;
+}
+
+.heart{
+position:fixed;
+top:-20px;
+font-size:22px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh);
+opacity:0;
+}
+}
+
+.final{
+font-size:60px;
+animation:pop 1s infinite alternate;
+}
+
+@keyframes pop{
+from{transform:scale(1);}
+to{transform:scale(1.3);}
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="music"></audio>
+
+<!-- Slide 1 -->
+
+<div id="s1" class="center">
+
+<h1 class="title">Happy Women's Day 💐</h1>
+
+<p>Aaj ka din duniya ki sabse special girl ke naam ❤️</p>
+
+<button onclick="show('s2',0)">
+Open My Message 💌
+</button>
+
+</div>
+
+
+<!-- Slide 2 -->
+
+<div id="s2" class="center hidden">
+
+<div class="name">Komal ❤️</div>
+
+<p>
+
+Tum meri life ka sabse khoobsurat hissa ho...<br><br>
+
+Jab bhi tum muskuraati ho,<br>
+meri duniya aur bhi beautiful lagne lagti hai ❤️
+
+</p>
+
+<button onclick="show('s3',1)">
+Next 💖
+</button>
+
+</div>
+
+
+<!-- Slide 3 -->
+
+<div id="s3" class="center hidden">
+
+<p style="font-size:22px">
+
+Har strong woman ke peeche ek story hoti hai…<br><br>
+
+Aur meri life ki sabse strong aur beautiful woman<br>
+tum ho Komal ❤️<br><br>
+
+Happy Women's Day 💐
+
+</p>
+
+<button onclick="show('s4',2)">
+Continue 🌸
+</button>
+
+</div>
+
+
+<!-- Slide 4 -->
+
+<div id="s4" class="center hidden">
+
+<img src="her-photo.png" class="photo">
+
+<h2>Happy Women's Day Komal ❤️ </h2>
+
+<p>My beautiful Women 💕</p>
+<p>MY LOVE ❤️ </p>
+
+
+<div class="final">💖</div>
+
+</div>
+
+
+<script>
+
+const songs=[
+"romantic.mp3",
+"romantic2.mp3",
+"romantic4.mp3"
+];
+
+const music=document.getElementById("music");
+
+function playSong(i){
+
+music.pause();
+
+music.src=songs[i];
+
+music.play().catch(()=>{});
+
+}
+
+function show(id,song){
+
+document.querySelectorAll(".center").forEach(s=>s.classList.add("hidden"));
+
+document.getElementById(id).classList.remove("hidden");
+
+if(song!==undefined){
+
+playSong(song);
+
+}
+
+}
+
+
+/* hearts animation */
+
+setInterval(()=>{
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.animationDuration=(4+Math.random()*3)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),7000);
+
+},300);
+
+</script>
+
+</body>
+</html>
